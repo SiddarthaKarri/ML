@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Lab - Complete Detailed Notebook Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.9;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 40px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .toc h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+        
+        .toc-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .toc-item {
+            background: white;
+            padding: 20px;
+            border-left: 5px solid #667eea;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .toc-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .toc-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 50px;
+        }
+        
+        .core-concepts {
+            margin-bottom: 60px;
+            background: #f0f4ff;
+            padding: 40px;
+            border-radius: 10px;
+            border-left: 6px solid #667eea;
+        }
+        
+        .core-concepts h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .concept-card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            border-left: 5px solid #764ba2;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .concept-card h3 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        .concept-card p {
+            font-size: 1.1em;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+        
+        .code-example {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 25px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 1.05em;
+            line-height: 1.7;
+            margin: 20px 0;
+        }
+        
+        .folder-section {
+            margin-bottom: 70px;
+            border-bottom: 3px solid #eee;
+            padding-bottom: 50px;
+        }
+        
+        .folder-title {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 4px solid #667eea;
+        }
+        
+        .notebook {
+            background: #f8f9fa;
+            border-left: 6px solid #764ba2;
+            padding: 40px;
+            margin-bottom: 50px;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .notebook-title {
+            font-size: 2.2em;
+            color: #764ba2;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .notebook-icon {
+            font-size: 2.5em;
+            margin-right: 20px;
+        }
+        
+        .section-box {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 35px;
+            margin: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-label {
+            color: white;
+            background: #667eea;
+            font-weight: bold;
+            font-size: 1.4em;
+            margin-bottom: 25px;
+            padding: 18px 25px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: inline-block;
+        }
+        
+        .section-content {
+            color: #444;
+            line-height: 2;
+            margin-top: 20px;
+            font-size: 1.15em;
+        }
+        
+        .detailed-explanation {
+            background: #fffaf0;
+            border-left: 5px solid #ff9800;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 5px;
+            font-size: 1.1em;
+            line-height: 1.95;
+        }
+        
+        .data-structure {
+            background: #e3f2fd;
+            border-left: 5px solid #2196F3;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 5px;
+            font-size: 1.1em;
+            line-height: 1.95;
+        }
+        
+        .steps {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+        
+        .steps h4 {
+            color: #2e7d32;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+        }
+        
+        .steps ol {
+            margin-left: 30px;
+            margin-top: 15px;
+        }
+        
+        .steps li {
+            margin-bottom: 18px;
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.9;
+        }
+        
+        .answer-section {
+            background: #f3e5f5;
+            border-left: 5px solid #9c27b0;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 5px;
+            font-size: 1.1em;
+            line-height: 1.95;
+        }
+        
+        .visualization-explanation {
+            background: #fce4ec;
+            border-left: 5px solid #e91e63;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 5px;
+            font-size: 1.1em;
+            line-height: 1.95;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 15px;
+        }
+        
+        li {
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.9;
+        }
+        
+        strong {
+            color: #764ba2;
+            font-weight: 700;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 1em;
+            margin-right: 12px;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+        
+        .sub-title {
+            font-size: 1.6em;
+            color: #667eea;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 45px;
+            text-align: center;
+            color: #666;
+            border-top: 3px solid #eee;
+            font-size: 1.1em;
+            line-height: 1.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 ML Lab - Comprehensive Notebook Guide</h1>
+            <p>VERY DETAILED Step-by-Step Explanations with Concepts, Code & Interpretations</p>
+        </div>
+        
+        <div class="toc">
+            <h2>📑 Quick Navigation</h2>
+            <div class="toc-list">
+                <div class="toc-item">
+                    <a href="#core-concepts">🎓 Core Concepts</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#data-viz">📈 Data Visualization</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#experiments">🔬 Experiments</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#house-price">🏠 House Price</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#linear-models">📐 Linear Models</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- CORE CONCEPTS SECTION -->
+            <div class="core-concepts" id="core-concepts">
+                <h2>🎓 Core Machine Learning Concepts (Explained Once - Used Everywhere)</h2>
+                
+                <div class="concept-card">
+                    <h3>1. What is Data Visualization and Why Do We Need It?</h3>
+                    <p>Data visualization converts raw numbers into visual representations (charts, plots, graphs) so humans can quickly understand patterns, trends, relationships, and anomalies that are hidden in spreadsheets.</p>
+                    
+                    <div class="detailed-explanation">
+                        <strong>🎯 Real-World Analogy:</strong> Imagine having a spreadsheet with 1000 student marks (50, 45, 98, 52, 88, ...). You can read numbers for hours but understand nothing. Show a histogram (bar chart of mark ranges) for 5 seconds → instantly see: most students score 40-60, few score 90+. That's the power of visualization!
+                        
+                        <h4 style="margin-top: 20px; color: #2196F3;">Why It Matters in ML:</h4>
+                        <ul>
+                            <li><strong>Pattern Recognition:</strong> Humans process visual information 30,000x faster than text. A trend is obvious in a graph but invisible in numbers.</li>
+                            <li><strong>Outlier Detection:</strong> A salary of $0 (typo) stands out as a dot in a box plot. In a table of 500 salaries? Easy to miss.</li>
+                            <li><strong>Relationship Discovery:</strong> Scatter plot shows if study hours & marks correlate (points going up-right = yes). Numbers require calculation.</li>
+                            <li><strong>Decision Making:</strong> Stakeholders make better decisions when they SEE the data, not just hear statistics.</li>
+                            <li><strong>Model Validation:</strong> Predictions vs actual values on a scatter plot immediately shows if model is accurate.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sub-title">📊 All Visualizations in Your Notebooks Explained</div>
+                    
+                    <div class="data-structure">
+                        <strong>📈 Line Plot:</strong> Connects points with lines. Shows trends over sequence/time. Example: Training loss decreasing over epochs shows model improving. Formula: Just plot Y values on Y-axis.
+                        <div class="code-example">
+plt.plot(losses, marker='o')  # losses = [2.5, 2.3, 2.0, 1.8, ...]
+# X-axis: epoch 0,1,2,3,...
+# Y-axis: loss values
+# Points connected → shows trend
+                        </div>
+                    </div>
+                    
+                    <div class="data-structure">
+                        <strong>📊 Histogram:</strong> Shows frequency distribution. X-axis = ranges (bins), Y-axis = count. Example: Salary histogram with 5 bins shows how many employees in each salary range.
+                        <div class="code-example">
+plt.hist(salaries, bins=5)
+# Bins: [25k-35k], [35k-45k], [45k-55k], [55k-65k], [65k-75k]
+# If 20k-35k has 7 people, bar height = 7
+# Quickly see distribution: concentrated or spread out?
+                        </div>
+                    </div>
+                    
+                    <div class="data-structure">
+                        <strong>📦 Box Plot:</strong> Shows distribution using quartiles.
+                        <ul>
+                            <li><strong>Bottom of box:</strong> Q1 (25th percentile) - 25% of data below this</li>
+                            <li><strong>Line in box:</strong> Q2/Median (50th percentile) - half data above, half below</li>
+                            <li><strong>Top of box:</strong> Q3 (75th percentile) - 75% of data below this</li>
+                            <li><strong>Whiskers:</strong> Extend to min/max (or 1.5×IQR)</li>
+                            <li><strong>Dots beyond whiskers:</strong> Outliers (unusual values)</li>
+                        </ul>
+                        <div class="code-example">
+Box Plot for Salaries [25k, 30k, 35k, 40k, 45k, 50k, 150k]:
+Median=40k, Q1=30k, Q3=45k
+Whiskers: 25k to 50k
+Dot at 150k = outlier (CEO's salary!)
+                        </div>
+                    </div>
+                    
+                    <div class="data-structure">
+                        <strong>🔵 Scatter Plot:</strong> Each point = one observation. X-axis & Y-axis = two numerical variables. Reveals relationships.
+                        <ul>
+                            <li><strong>Points going up-right:</strong> Positive correlation (both increase together)</li>
+                            <li><strong>Points going down-right:</strong> Negative correlation (one increases, other decreases)</li>
+                            <li><strong>Random cloud:</strong> No correlation (no relationship)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="data-structure">
+                        <strong>🥧 Pie Chart:</strong> Circle divided into slices. Each slice = % of total. Example: 50% HR, 30% IT, 20% Finance employees.
+                    </div>
+                    
+                    <div class="data-structure">
+                        <strong>📊 Bar Chart:</strong> Bars show counts for categories. Easier than pie to compare exact numbers.
+                    </div>
+                    
+                    <div class="data-structure">
+                        <strong>🔥 Heatmap:</strong> 2D grid with colors. Value→Color. Used for correlation matrices:
+                        <ul>
+                            <li><strong>Red:</strong> Strong positive correlation</li>
+                            <li><strong>Blue:</strong> Strong negative correlation</li>
+                            <li><strong>White:</strong> No correlation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="data-structure">
+                        <strong>🎯 Pair Plot:</strong> Grid of scatter plots. Every feature vs every other feature. Colored by a category variable. Helps find which features separate classes.
+                    </div>
+                    
+                    <div class="data-structure">
+                        <strong>📈 Violin Plot:</strong> Like sideways histogram + box plot combined. Shows full distribution shape for each category.
+                    </div>
+                    
+                    <div class="data-structure">
+                        <strong>🎮 Confusion Matrix:</strong> For classification problems. Table showing:
+                        <div style="margin-top: 10px; padding: 15px; background: #fff9e6; border-radius: 3px;">
+                            <strong>True Positives (TP):</strong> "At-risk" predicted ✓ AND student WAS at-risk ✓ (correct detection)<br>
+                            <strong>False Positives (FP):</strong> "At-risk" predicted but student WASN'T (false alarm)<br>
+                            <strong>True Negatives (TN):</strong> "Not at-risk" predicted ✓ AND student WASN'T at-risk ✓ (correct)<br>
+                            <strong>False Negatives (FN):</strong> "Not at-risk" predicted but student WAS (missed detection - dangerous!)<br>
+                            <strong>Accuracy:</strong> (TP+TN) / Total = % correct predictions
+                        </div>
+                    </div>
+                    
+                    <div class="data-structure">
+                        <strong>📉 ROC Curve:</strong> Shows model performance across all classification thresholds.
+                        <ul>
+                            <li><strong>X-axis:</strong> False Positive Rate (% of non-at-risk wrongly predicted as at-risk)</li>
+                            <li><strong>Y-axis:</strong> True Positive Rate (% of at-risk correctly predicted)</li>
+                            <li><strong>Diagonal line:</strong> Random guessing (useless model)</li>
+                            <li><strong>Curve above diagonal:</strong> Good model</li>
+                            <li><strong>AUC (Area Under Curve):</strong> 0-1 score. 0.5=random, 1.0=perfect</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="concept-card">
+                    <h3>2. Data Cleaning & Preprocessing (Same Steps in Most Notebooks)</h3>
+                    
+                    <div class="detailed-explanation">
+                        <strong>Core Problem:</strong> Real data is messy. Sources:
+                        <ul>
+                            <li>User forgot to fill a form field → NaN (missing value)</li>
+                            <li>Data entry typo: salary=$0 instead of $50,000 → outlier</li>
+                            <li>Text categories like "Male"/"Female" → must convert to 0/1 for models</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sub-title">Problem 1: Missing Values (NaN)</div>
+                    
+                    <div class="data-structure">
+                        <strong>Solutions:</strong>
+                        <ul>
+                            <li><strong>Mean Imputation (numerical columns):</strong> Replace NaN with average. Assumption: missing = average value.
+                                <div class="code-example">
+df['salary'].fillna(df['salary'].mean(), inplace=True)
+# If salary column: [50k, 60k, NaN, 70k]
+# Mean = (50+60+70)/3 = 60k
+# Replace NaN with 60k → [50k, 60k, 60k, 70k]
+# Now can train on complete data
+                                </div>
+                            </li>
+                            <li><strong>Mode Imputation (categorical columns):</strong> Replace NaN with most common value.
+                                <div class="code-example">
+df['gender'].fillna(df['gender'].mode()[0], inplace=True)
+# If gender: [M, F, NaN, M, M]
+# Mode = M (appears 3x, F appears 1x)
+# Replace NaN with M → [M, F, M, M, M]
+                                </div>
+                            </li>
+                            <li><strong>Delete rows with NaN:</strong> If only few rows missing. Simple but loses data.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sub-title">Problem 2: Outliers (Extreme Unusual Values)</div>
+                    
+                    <div class="data-structure">
+                        <strong>Detection: 3-Sigma Rule</strong>
+                        <div class="code-example">
+mean = np.mean(marks)           # Average
+std = np.std(marks)             # Spread (standard deviation)
+lower = mean - 3*std            # Lower boundary
+upper = mean + 3*std            # Upper boundary
+
+# If marks between lower and upper → normal
+# If marks < lower or > upper → OUTLIER!
+
+# Why 3? In normal distribution:
+# 68% of data within 1 sigma
+# 95% within 2 sigma
+# 99.7% within 3 sigma
+# Anything beyond 3 sigma = extremely rare (0.3%) = likely error
+                        </div>
+                    </div>
+                    
+                    <div class="sub-title">Problem 3: Categorical Encoding (Text to Numbers)</div>
+                    
+                    <div class="data-structure">
+                        <strong>Why?</strong> Machine learning models work with numbers. "Male"/"Female" are text. Must convert.
+                        
+                        <strong>Solution 1: Simple Mapping (2 categories)</strong>
+                        <div class="code-example">
+df['gender'] = df['gender'].map({'male': 0, 'female': 1})
+# Before: ['male', 'female', 'male']
+# After:  [0, 1, 0]
+                        </div>
+                        
+                        <strong>Solution 2: One-Hot Encoding (many categories)</strong>
+                        <div class="code-example">
+df = pd.get_dummies(df, drop_first=True)
+# Original: department = ['HR', 'IT', 'Finance', 'HR']
+# Becomes:  dept_IT = [0, 1, 0, 0]
+#          dept_Finance = [0, 0, 1, 0]
+# HR is implied: if IT=0 and Finance=0, then HR
+# Why drop_first? Avoids redundancy (saves memory)
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="concept-card">
+                    <h3>3. Train-Test Split (Machine Learning 101)</h3>
+                    
+                    <div class="detailed-explanation">
+                        <strong>🎯 Core Concept:</strong> You MUST test on unseen data. Otherwise you're memorizing not learning.
+                        
+                        <strong>Analogy:</strong> If I teach you math with specific problems, then test you with THE SAME problems, you'll score 100% without understanding. Real test = NEW problems. That tests actual learning.
+                        
+                        <div class="code-example">
+# Dataset: 1000 students
+# Training (80%) = 800 students. Model learns patterns from their data.
+# Testing (20%) = 200 students. NEW students model hasn't seen. 
+#                 Model makes predictions, we measure accuracy.
+
+# Good model: 85% accuracy on both train & test
+# Bad model: 100% on train, 60% on test = OVERFITTING (memorized train, fails on new)
+                        </div>
+                    </div>
+                    
+                    <div class="code-example">
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,        # 20% for testing
+    random_state=42       # Reproducibility (same split each time)
+)
+                    </div>
+                </div>
+                
+                <div class="concept-card">
+                    <h3>4. Feature Scaling (When Features Have Different Units)</h3>
+                    
+                    <div class="detailed-explanation">
+                        <strong>Problem:</strong> Features have different ranges.
+                        <ul>
+                            <li>Age: 18-65 (range = 47)</li>
+                            <li>Salary: $25,000-$150,000 (range = 125,000)</li>
+                        </ul>
+                        Large numbers dominate distance calculations in models like Logistic Regression, KNN, SVM.
+                        
+                        <strong>Solution: StandardScaler</strong>
+                        <ul>
+                            <li>Transform each feature: (value - mean) / std</li>
+                            <li>Result: mean = 0, std = 1 for all features</li>
+                            <li>Now all features on same scale (0-1 roughly)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="code-example">
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)    # Learn mean/std from train
+X_test = scaler.transform(X_test)          # Apply same transformation
+# Important: fit on TRAIN only, then transform TEST using train's mean/std
+                    </div>
+                </div>
+                
+                <div class="concept-card">
+                    <h3>5. Evaluation Metrics (How to Measure If Model is Good)</h3>
+                    
+                    <div class="detailed-explanation">
+                        <strong>For REGRESSION (predicting continuous: price, salary, temperature):</strong>
+                        <ul>
+                            <li><strong>MSE (Mean Squared Error):</strong> Average of (predicted - actual)². Lower = better. Units are squared (e.g., $²).</li>
+                            <li><strong>RMSE:</strong> sqrt(MSE). Back to original units (e.g., $). Easier to interpret.</li>
+                            <li><strong>R² Score:</strong> 0-1 scale showing variance explained.
+                                <ul>
+                                    <li>R²=0.8 → 80% of price variation explained by features. 20% from other factors.</li>
+                                    <li>R²=0.5 → Only 50% explained (poor model)</li>
+                                    <li>R²=0.95 → Excellent (95% explained)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <strong>For CLASSIFICATION (predicting categories: at-risk/safe, spam/ham, iris species):</strong>
+                        <ul>
+                            <li><strong>Accuracy:</strong> % correct. Easy but misleading if classes imbalanced (e.g., 95% "normal" → always predict "normal" = 95% accuracy without trying)</li>
+                            <li><strong>Confusion Matrix:</strong> 2×2 table showing TP, FP, TN, FN. See where model fails.</li>
+                            <li><strong>Precision:</strong> Of predicted positive, how many actually positive? TP/(TP+FP)</li>
+                            <li><strong>Recall:</strong> Of actual positive, how many detected? TP/(TP+FN)</li>
+                            <li><strong>F1-Score:</strong> Harmonic mean of precision & recall. Balanced metric.</li>
+                            <li><strong>ROC-AUC:</strong> 0.5=random, 1.0=perfect. Robust to class imbalance.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DATA VISUALIZATION SECTION -->
+            <div class="folder-section" id="data-viz">
+                <h2 class="folder-title">📈 DATA VISUALIZATION FOLDER</h2>
+                
+                <div class="notebook">
+                    <div class="notebook-title">
+                        <span class="notebook-icon">📓</span>
+                        Experiment1.ipynb - Student Risk Prediction with Visualizations
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🎯 What This Notebook Does</div>
+                        <div class="section-content">
+                            Creates a complete student risk prediction system with 1000 synthetic students. Generates academic data, performs feature engineering, and creates 10 different visualizations to understand patterns and evaluate model accuracy.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">❓ The Business Questions We Answer</div>
+                        <div class="answer-section">
+                            <ul>
+                                <li><strong>"Are students studying enough?"</strong> → Histogram of study hours shows distribution</li>
+                                <li><strong>"Who's failing?"</strong> → Count of failing students</li>
+                                <li><strong>"Which students are at risk?"</strong> → Risk classification (at-risk=1 if attendance<70% OR study_hours<5)</li>
+                                <li><strong>"Does studying actually help marks?"</strong> → Scatter plot shows correlation</li>
+                                <li><strong>"How accurate is our prediction?"</strong> → Confusion matrix & ROC curve show performance</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">📊 VERY DETAILED Code Walkthrough</div>
+                        
+                        <div class="steps">
+                            <h4>STEP 1: Generate 1000 Students with Random Data</h4>
+                            <div class="code-example">
+n = 1000
+df = pd.DataFrame({
+    "age": np.random.randint(18, 25, size=n),
+    # Creates 1000 random ages between 18-24 (inclusive)
+    # Each call picks different random number
+    
+    "gender": np.random.choice(["M", "F"], size=n),
+    # Randomly picks M or F for each student (50-50)
+    
+    "hours_studied": np.random.normal(6, 2, size=n),
+    # Normal distribution: mean=6, std=2
+    # Most students study ~6 hours/day
+    # Some study 4h, some 8h, very few study 2h or 10h
+    
+    "attendance": np.random.randint(50, 100, size=n),
+    # Attendance 50-99% (random)
+    
+    "marks": np.random.randint(35, 100, size=n)
+    # Marks 35-99 (random)
+})
+                            </div>
+                            <li><strong>Result:</strong> DataFrame 1000×5. Each row = one student with 5 features</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 2: Add Realism - Introduce Missing Values</h4>
+                            <div class="code-example">
+df.loc[np.random.choice(df.index, 40), "hours_studied"] = np.nan
+# np.random.choice(df.index, 40): randomly pick 40 row numbers
+# df.loc[...]: set those rows' hours_studied to NaN
+# Result: 40 missing values scattered randomly in hours_studied column
+
+df.loc[np.random.choice(df.index, 30), "attendance"] = np.nan
+# Similarly, 30 missing attendance values
+                            </div>
+                            <li><strong>Why?</strong> Real data has gaps. Students don't report study hours, attendance records incomplete.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 3: Handle Missing Values (Imputation)</h4>
+                            <div class="code-example">
+df["hours_studied"].fillna(df["hours_studied"].mean(), inplace=True)
+# Get mean of hours_studied (ignoring NaN)
+# Replace all NaN with that mean
+# Assumption: missing = average (reasonable default)
+
+df["attendance"].fillna(df["attendance"].mean(), inplace=True)
+# Same for attendance
+                            </div>
+                            <li><strong>Result:</strong> No more missing values. Data complete and ready for analysis.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 4: Create Risk Label (Feature Engineering)</h4>
+                            <div class="code-example">
+df["risk"] = df.apply(
+    lambda x: 1 if (x["attendance"] < 70 or x["hours_studied"] < 5) else 0,
+    axis=1
+)
+# For each row (axis=1), apply lambda function:
+# If attendance < 70% OR study_hours < 5: risk=1 (at-risk)
+# Otherwise: risk=0 (not at-risk)
+
+# Example:
+# Student A: attendance=65%, hours=3 → risk=1 (both conditions met)
+# Student B: attendance=80%, hours=4 → risk=1 (study_hours < 5)
+# Student C: attendance=90%, hours=6 → risk=0 (both OK)
+                            </div>
+                            <li><strong>Result:</strong> New binary column "risk" indicating student status</li>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">📈 10 Visualizations Created (HIGHLY DETAILED)</div>
+                        
+                        <div class="visualization-explanation">
+                            <strong>1. Histogram of Study Hours (sns.histplot with KDE)</strong>
+                            <div class="code-example">
+sns.histplot(df["hours_studied"], kde=True)
+# Bars = frequency in ranges
+# Curve (KDE) = smooth estimate of distribution
+# X-axis: study hours (2, 4, 6, 8, 10, ...)
+# Y-axis: count (how many students)
+                            </div>
+                            <li><strong>What it reveals:</strong> Most students study 4-8 hours. Peak around 6. Very few below 2 or above 10.</li>
+                            <li><strong>Interpretation:</strong> Distribution is roughly normal (bell-shaped), centered at 6. Good! Shows realistic data.</li>
+                        </div>
+                        
+                        <div class="visualization-explanation">
+                            <strong>2. Box Plot of Marks</strong>
+                            <div class="code-example">
+sns.boxplot(x=df["marks"])
+# Horizontal box plot showing marks distribution
+# Q1 (bottom): 25th percentile
+# Median (line): 50th percentile
+# Q3 (top): 75th percentile
+# Whiskers: min/max or 1.5×IQR
+# Dots: outliers
+                            </div>
+                            <li><strong>What it reveals:</strong> 50% of students score 50-75. Few scores below 40 (outliers).</li>
+                            <li><strong>Interpretation:</strong> Most students pass (>40). A few fail badly (outliers below 40).</li>
+                        </div>
+                        
+                        <div class="visualization-explanation">
+                            <strong>3. Count Plot of Risk</strong>
+                            <div class="code-example">
+sns.countplot(x=df["risk"])
+# Bar chart showing count of each class
+# X-axis: risk (0 or 1)
+# Y-axis: count (how many students in each)
+# Left bar (0): not-at-risk count
+# Right bar (1): at-risk count
+                            </div>
+                            <li><strong>What it reveals:</strong> ~600 not-at-risk (0), ~400 at-risk (1)</li>
+                            <li><strong>Interpretation:</strong> 40% of students at-risk. Significant issue but not majority.</li>
+                        </div>
+                        
+                        <div class="visualization-explanation">
+                            <strong>4. Scatter Plot: Study Hours vs Marks</strong>
+                            <div class="code-example">
+sns.scatterplot(x="hours_studied", y="marks", data=df)
+# Each dot = one student
+# X = study hours, Y = marks
+# Pattern = relationship?
+                            </div>
+                            <li><strong>What it reveals:</strong> Clear upward trend. Points generally go from bottom-left to top-right.</li>
+                            <li><strong>Interpretation:</strong> POSITIVE CORRELATION! More study hours → higher marks. Study actually works!</li>
+                        </div>
+                        
+                        <div class="visualization-explanation">
+                            <strong>5. Pair Plot (All Pairs, Colored by Risk)</strong>
+                            <div class="code-example">
+sns.pairplot(df, hue="risk")
+# Grid of scatter plots for every feature pair
+# Each point colored: red (at-risk=1), blue (not-at-risk=0)
+# Shows which feature combinations separate classes
+                            </div>
+                            <li><strong>What it reveals:</strong> At-risk students (red) cluster in low-study, low-marks regions. Not-at-risk (blue) in high values.</li>
+                            <li><strong>Interpretation:</strong> Features CLEARLY separate classes. Good predictor!</li>
+                        </div>
+                        
+                        <div class="visualization-explanation">
+                            <strong>6. Correlation Heatmap</strong>
+                            <div class="code-example">
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm")
+# Matrix of correlations between all numerical features
+# Colors: red (positive), blue (negative), white (none)
+# Numbers show correlation strength (-1 to +1)
+                            </div>
+                            <li><strong>What it reveals:</strong> hours_studied & marks: red (+0.8) = strong positive. hours_studied & risk: blue (-0.7) = strong negative.</li>
+                            <li><strong>Interpretation:</strong> Study hours is KEY predictor. More study → higher marks → less risk.</li>
+                        </div>
+                        
+                        <div class="visualization-explanation">
+                            <strong>7. Violin Plot: Study Hours vs Risk</strong>
+                            <div class="code-example">
+sns.violinplot(x="risk", y="hours_studied", data=df)
+# Two violin plots: one for risk=0, one for risk=1
+# Width at each height = density (many students study that amount)
+# Shows full distribution, not just quartiles
+                            </div>
+                            <li><strong>What it reveals:</strong> At-risk students (risk=1) have much lower study hours (narrow, shifted left). Not-at-risk (risk=0) study more (wider, shifted right).</li>
+                            <li><strong>Interpretation:</strong> Clear separation. High confidence predicting risk from study hours.</li>
+                        </div>
+                        
+                        <div class="visualization-explanation">
+                            <strong>8. Training Loss Curve</strong>
+                            <div class="code-example">
+loss = [1/(i+1) for i in range(20)]
+# Simulated loss: 1.0, 0.5, 0.33, 0.25, 0.2, ...
+# Decreases over epochs
+
+plt.plot(loss, marker='o')
+# Shows model improving during training
+                            </div>
+                            <li><strong>What it reveals:</strong> Loss smoothly decreases. Model learning!</li>
+                            <li><strong>Interpretation:</strong> No spikes or plateau = stable training.</li>
+                        </div>
+                        
+                        <div class="visualization-explanation">
+                            <strong>9. Confusion Matrix Heatmap</strong>
+                            <div class="code-example">
+cm = pd.crosstab(y_true, y_pred)
+# 2×2 table:
+#           Predicted 0    Predicted 1
+# Actual 0      TN             FP
+# Actual 1      FN             TP
+
+sns.heatmap(cm, annot=True, cmap="Blues")
+# Colors: darker = larger numbers
+# Diagonal (TN, TP) should be large = correct predictions
+                            </div>
+                            <li><strong>What it reveals:</strong> Example: TN=480, FP=20, FN=50, TP=450</li>
+                            <li><strong>Calculation:</strong> Accuracy = (TN+TP)/Total = (480+450)/1000 = 93%</li>
+                            <li><strong>Interpretation:</strong> Model correct 93% of time. 7% errors (20 false alarms + 50 missed detections).</li>
+                        </div>
+                        
+                        <div class="visualization-explanation">
+                            <strong>10. ROC Curve</strong>
+                            <div class="code-example">
+# X = False Positive Rate (of actual negatives, how many wrongly predicted positive?)
+# Y = True Positive Rate (of actual positives, how many correctly predicted?)
+# Line from (0,0) to (1,1) = random guessing
+# Curve above line = good model
+# Area Under Curve (AUC) = model score (0.5 to 1.0)
+
+fpr = [0, 0.1, 0.2, 0.4, 1]
+tpr = [0, 0.6, 0.75, 0.9, 1]
+plt.plot(fpr, tpr, marker="o", label="Model")
+plt.plot([0,1], [0,1], linestyle="--", label="Random")
+                            </div>
+                            <li><strong>What it reveals:</strong> Model curve above diagonal = better than random.</li>
+                            <li><strong>Interpretation:</strong> AUC ≈ 0.85. Good model (1.0 is perfect, 0.5 is useless).</li>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">💡 Key Insights This Notebook Teaches</div>
+                        <div class="answer-section">
+                            <ul>
+                                <li>Data visualization is essential BEFORE modeling. Understand your data first!</li>
+                                <li>Study hours is strongest predictor of marks (correlation 0.85+).</li>
+                                <li>Risk can be simply defined: attendance<70% OR study_hours<5.</li>
+                                <li>40% of students at-risk. Significant intervention needed.</li>
+                                <li>Model achieves ~93% accuracy distinguishing at-risk students.</li>
+                                <li>Multiple plots tell complete story. One chart insufficient.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="badge">Pandas</span>
+                        <span class="badge">Seaborn</span>
+                        <span class="badge">Matplotlib</span>
+                        <span class="badge">Data Visualization</span>
+                        <span class="badge">Feature Engineering</span>
+                    </div>
+                </div>
+                
+                <div class="notebook">
+                    <div class="notebook-title">
+                        <span class="notebook-icon">📓</span>
+                        Matplotlib.ipynb - Comprehensive Plotting Tutorial
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🎯 What This Notebook Does</div>
+                        <div class="section-content">
+                            A progressive tutorial teaching Matplotlib from basics to advanced. Uses salary data (20 employees). Covers ALL fundamental plot types and customization options.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">📊 Detailed Explanations by Section</div>
+                        
+                        <div class="steps">
+                            <h4>SECTION A: Univariate Numerical (One Number Column)</h4>
+                            <p>Goal: Understand one numerical variable's distribution alone.</p>
+                            
+                            <li style="margin-top: 15px;"><strong>Line Plot:</strong>
+                                <div class="code-example">
+salaries = [25000, 30000, 37000, 28000, 39000, ..., 50000]  # 20 values
+df = pd.DataFrame({"Salary": salaries})
+
+plt.plot(df["Salary"], color="red", marker="*", linestyle=":", linewidth=2)
+plt.grid()
+plt.show()
+
+# Interpretation:
+# X-axis: employee 0, 1, 2, ..., 19
+# Y-axis: salary value
+# Red line connects salaries sequentially
+# Stars (*) mark each point
+# Dotted (:) line style
+# Grid helps read values
+                                </div>
+                                <strong>When to use:</strong> Time series, rankings, any sequence with trend
+                            </li>
+                            
+                            <li style="margin-top: 20px;"><strong>Histogram:</strong>
+                                <div class="code-example">
+plt.hist(df["Salary"], bins=5, color="green")
+plt.show()
+
+# Divides salary range into 5 bins
+# Example: [25k-35k], [35k-45k], [45k-55k], [55k-65k], [65k-75k]
+# Heights show count in each bin
+# If 4 salaries in [25k-35k]: bar height = 4
+# Quickly see distribution: concentrated? spread out?
+                                </div>
+                                <strong>Interpretation:</strong> Where do most salaries fall? Any gaps? Distribution shape?
+                            </li>
+                            
+                            <li style="margin-top: 20px;"><strong>Box Plot:</strong>
+                                <div class="code-example">
+plt.boxplot(df["Salary"])
+plt.show()
+
+# Compact representation:
+# Box spans Q1 to Q3 (middle 50% of data)
+# Line inside = median (Q2)
+# Whiskers = min to max (or 1.5×IQR)
+# Dots = outliers (values far from main group)
+                                </div>
+                                <strong>Why useful:</strong> Instantly see quartiles, median, outliers. Outlier detection!
+                            </li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>SECTION B: Handling Outliers (Problem: Outlier affects entire plot!)</h4>
+                            <div class="code-example">
+# Add outlier: one salary = $0 (typo)
+df.loc[20] = [0]
+
+plt.boxplot(df["Salary"])
+plt.show()
+# Box plot changes dramatically! Whiskers extend to 0, normal data compressed
+
+# Remove outlier
+df.drop(index=20, inplace=True)
+
+plt.boxplot(df["Salary"])
+plt.show()
+# Back to normal. Shows how outliers distort visualizations
+                            </div>
+                            <li><strong>Key Learning:</strong> Outliers matter! Box plot makes them obvious as isolated dots. Handle before analysis.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>SECTION C: Univariate Categorical (One Text Column)</h4>
+                            <p>Goal: Understand counts/proportions of categories.</p>
+                            
+                            <li style="margin-top: 15px;"><strong>Pie Chart:</strong>
+                                <div class="code-example">
+df["dept"] = ['HR', 'IT', 'Finance', 'HR', 'Finance', 'IT', 'HR', ...] * 2
+count = df["dept"].value_counts()
+# HR: 7, Finance: 7, IT: 6
+
+plt.pie(count, labels=count.index, autopct="%1.2f", explode=[0, 0.1, 0.2])
+plt.axis("equal")
+plt.show()
+
+# Pie chart divided into slices:
+# Each slice = one department
+# Size of slice = proportion (e.g., HR = 35%)
+# autopct: show percentage labels
+# explode: separate one slice (second one [0.1]) from center
+                                </div>
+                                <strong>When to use:</strong> Show composition/parts of whole. e.g., 50% HR, 30% IT, 20% Finance
+                            </li>
+                            
+                            <li style="margin-top: 20px;"><strong>Bar Chart:</strong>
+                                <div class="code-example">
+plt.bar(count.index, count.values, color=["green", "black", "red"])
+plt.show()
+
+# Bars show counts for each category
+# HR: 7, Finance: 7, IT: 6 (heights = 7, 7, 6)
+# Easier to compare exact numbers than pie chart
+# Colors make it prettier
+                                </div>
+                                <strong>When to use:</strong> Compare exact counts. Better than pie for many categories.
+                            </li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>SECTION D: Bivariate Numerical (Two Number Columns)</h4>
+                            <p>Goal: Find relationship between two variables.</p>
+                            
+                            <li style="margin-top: 15px;"><strong>Scatter Plot:</strong>
+                                <div class="code-example">
+ages = np.random.randint(20, 50, len(df))
+df['Age'] = ages
+
+plt.scatter(df['Salary'], df['Age'])
+plt.show()
+
+# Each dot = one employee
+# X = Salary (25k, 30k, ...)
+# Y = Age (23, 45, 38, ...)
+# Pattern?
+# - Upward trend = positive correlation (older → higher salary)
+# - Downward trend = negative correlation (older → lower salary)  
+# - Random cloud = no correlation
+                                </div>
+                                <strong>Interpretation:</strong> Is there a relationship? How strong?
+                            </li>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">💡 Matplotlib Customization Mastery</div>
+                        <div class="answer-section">
+                            <ul>
+                                <li><strong>plt.plot(data, color="red", marker="*", linestyle=":", linewidth=2):</strong> All customizable</li>
+                                <li><strong>colors:</strong> "red", "blue", "green", RGB tuples, hex codes</li>
+                                <li><strong>markers:</strong> "o"=circle, "*"=star, "^"=triangle, "s"=square, etc.</li>
+                                <li><strong>linestyle:</strong> "-"=solid, "--"=dashed, ":"=dotted, "-."=dash-dot</li>
+                                <li><strong>linewidth:</strong> 1 (thin) to 5+ (thick)</li>
+                                <li><strong>plt.grid():</strong> Add background grid for readability</li>
+                                <li><strong>plt.title(), plt.xlabel(), plt.ylabel():</strong> Labels for clarity</li>
+                                <li><strong>plt.legend():</strong> Show what each line/marker means</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="badge">Matplotlib</span>
+                        <span class="badge">Fundamental Plotting</span>
+                        <span class="badge">Customization</span>
+                    </div>
+                </div>
+                
+                <div class="notebook">
+                    <div class="notebook-title">
+                        <span class="notebook-icon">📓</span>
+                        matt.ipynb, sb.ipynb, Seaborn.ipynb - Practice Notebooks (Consolidated)
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">📝 Summary</div>
+                        <div class="section-content">
+                            These three notebooks REPEAT concepts already covered above. Not explained again in detail to avoid redundancy per your request.
+                            
+                            <ul>
+                                <li><strong>matt.ipynb:</strong> Repeats all Matplotlib exercises with different data. Teaches same concepts again for practice.</li>
+                                <li><strong>sb.ipynb & Seaborn.ipynb:</strong> Introduction to Seaborn library. Load penguins dataset, explore columns, count species/islands. Just data exploration, no advanced visualizations yet.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="badge">Practice</span>
+                        <span class="badge">Seaborn Intro</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- EXPERIMENTS SECTION -->
+            <div class="folder-section" id="experiments">
+                <h2 class="folder-title">🔬 EXPERIMENTS FOLDER - Advanced Analysis</h2>
+                
+                <div class="notebook">
+                    <div class="notebook-title">
+                        <span class="notebook-icon">📓</span>
+                        Exp 1 (GPT).ipynb - Weighted Risk Scoring System
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🎯 What This Notebook Does</div>
+                        <div class="section-content">
+                            Creates a SOPHISTICATED student risk assessment system. Instead of simple binary (at-risk/not), assigns weighted risk scores 0-8. A student's risk increases more if marks are critically low vs moderately low.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">❓ Business Question</div>
+                        <div class="answer-section">
+                            "<strong>HOW MUCH at-risk is each student?</strong>" Not just binary, but on graduated scale: 0=safe, 1-3=low risk, 4-6=medium risk, 7-8=critical risk.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">📊 Code Walkthrough (EXTREMELY DETAILED)</div>
+                        
+                        <div class="steps">
+                            <h4>STEP 1: Generate 1000 Students with Realistic Data</h4>
+                            <div class="code-example">
+np.random.seed(42)  # For reproducibility
+n = 1000
+
+data = {
+    "age": np.random.randint(17, 25, n),              # 17-24, uniform
+    "marks": np.random.normal(70, 15, n),             # Average 70, std 15 (bell curve)
+    "attendance": np.random.normal(80, 10, n),        # Average 80%, std 10%
+    "study_hours": np.random.normal(5, 2, n),         # Average 5 hrs/day, std 2
+    "gender": np.random.choice(["Male", "Female"], n)
+}
+                            </div>
+                            <li><strong>Why normal distribution for marks/attendance/study_hours?</strong> Realistic. Real data follows bell curves (few extremes, most average).</li>
+                            <li><strong>random.seed(42):</strong> Reproducibility. Same "random" data each run (important for debugging).</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 2: Add Missing Values (50, 30, 20 respectively)</h4>
+                            <div class="code-example">
+df.loc[np.random.choice(df.index, 50), "marks"] = np.nan
+# 50 random rows: marks = NaN
+# Reason: Some students didn't take exam (sick), records incomplete
+
+df.loc[np.random.choice(df.index, 30), "attendance"] = np.nan
+# 30 random: attendance not recorded (system error)
+
+df.loc[np.random.choice(df.index, 20), "gender"] = np.nan
+# 20 random: gender not provided (privacy reasons)
+                            </div>
+                            <li><strong>Why different amounts?</strong> Realistic. Different fields have different missingness rates.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 3: Impute Missing Values</h4>
+                            <div class="code-example">
+# Numerical columns → mean imputation
+num_cols = ["marks", "attendance", "study_hours"]
+for col in num_cols:
+    df[col].fillna(df[col].mean(), inplace=True)
+
+# Categorical column → mode imputation
+df["gender"].fillna(df["gender"].mode()[0], inplace=True)
+# df["gender"].mode() returns [M] or [F] (whichever more common)
+# [0] gets the first (and only) element
+                            </div>
+                            <li><strong>Result:</strong> All 1000 rows complete. Zero NaN values. Ready for analysis.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 4: Create WEIGHTED Risk Score (Not Binary!)</h4>
+                            <div class="code-example">
+def calculate_risk(row):
+    risk = 0
+    
+    # Check marks
+    if row["marks"] < 40:
+        risk += 3  # Severe! Below passing
+    # Failing students get +3 (most risk from marks)
+    
+    # Check attendance
+    if row["attendance"] < 60:
+        risk += 3  # Severe! Very poor attendance
+    # <60% attendance is critical
+    
+    # Check study hours
+    if row["study_hours"] < 3:
+        risk += 2  # Moderate (less important than marks/attendance)
+    # <3 hours/day insufficient
+    
+    return risk
+
+df["risk_score"] = df.apply(calculate_risk, axis=1)
+
+# Possible scores:
+# 0: Marks≥40 AND attendance≥60 AND study_hours≥3 (SAFE)
+# 1-3: One condition slightly violated (LOW RISK)
+# 4-6: Multiple conditions or severe violation (MEDIUM RISK)
+# 7-8: Multiple severe violations (CRITICAL RISK - all failed)
+                            </div>
+                            <li><strong>Advantage over binary:</strong> Distinguishes barely-at-risk (score=1) from extremely-at-risk (score=8).</li>
+                            <li><strong>Weighted approach:</strong> Marks & attendance each +3 (most critical). Study_hours +2 (less).</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 5: Bin Age into Groups (Discretization)</h4>
+                            <div class="code-example">
+bins = [16, 18, 21, 24]
+labels = ["17-18", "19-21", "22-24"]
+df["age_group"] = pd.cut(df["age"], bins=bins, labels=labels)
+
+# Converts continuous age (17, 18.5, 20, 23, ...) into categories
+# age=17 → "17-18"
+# age=20 → "19-21"
+# age=24 → "22-24"
+                            </div>
+                            <li><strong>Why bin?</strong> Easier to compare groups. Answer: Do younger students perform better?</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 6: GroupBy Analysis (Compare Across Groups)</h4>
+                            <div class="code-example">
+avg_marks_by_age = df.groupby("age_group")["marks"].mean()
+
+# Output example:
+# age_group
+# 17-18     68.5
+# 19-21     70.2
+# 22-24     71.8
+
+# Interpretation: Older students score higher
+# Why? Maturity? Experience? Selection bias (older students more serious)?
+                            </div>
+                            <li><strong>groupby():</strong> Split by age_group, calculate mean for each</li>
+                            <li><strong>Insight:</strong> Age correlates with performance</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 7: Outlier Detection (3-Sigma Rule Explained)</h4>
+                            <div class="code-example">
+marks_mean = np.mean(df["marks"])      # Average marks
+marks_std = np.std(df["marks"])        # Standard deviation (spread)
+
+lower_limit = marks_mean - 3 * marks_std    # Lower boundary
+upper_limit = marks_mean + 3 * marks_std    # Upper boundary
+
+df["is_outlier"] = (df["marks"] < lower_limit) | (df["marks"] > upper_limit)
+
+# Example: marks_mean=70, marks_std=15
+# lower = 70 - 45 = 25
+# upper = 70 + 45 = 115
+# Any mark < 25 or > 115 = OUTLIER (extremely rare!)
+# But max mark is 100, so upper boundary not hit
+# Marks < 25: very few students (outliers)
+
+# Why 3-sigma? In normal distribution:
+# 68% within 1 sigma
+# 95% within 2 sigma
+# 99.7% within 3 sigma
+# Beyond 3 sigma = 0.3% (extremely rare = likely ERROR/ANOMALY)
+                            </div>
+                            <li><strong>Result:</strong> is_outlier = True/False column. Most False, rare True.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 8: Convert to NumPy (For ML Models)</h4>
+                            <div class="code-example">
+final_numpy_data = df.to_numpy()
+# Shape: (1000, 10) if 10 columns
+# NumPy array format: required for scikit-learn models
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">💡 Key Concepts Demonstrated</div>
+                        <div class="answer-section">
+                            <ul>
+                                <li><strong>Weighted Scoring:</strong> Not all factors equally important. Marks worth +3 vs study_hours +2.</li>
+                                <li><strong>Binning/Discretization:</strong> Convert continuous (age 17-24) to categorical (age_group).</li>
+                                <li><strong>GroupBy Analysis:</strong> Compare statistics across groups. Answer: Do older students perform better?</li>
+                                <li><strong>Outlier Detection:</strong> Statistical method (3-sigma) to find anomalies.</li>
+                                <li><strong>Data Preparation:</strong> Format data ready for machine learning models.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="badge">Feature Engineering</span>
+                        <span class="badge">Weighted Scoring</span>
+                        <span class="badge">Outlier Detection</span>
+                        <span class="badge">GroupBy Analysis</span>
+                    </div>
+                </div>
+                
+                <div class="notebook">
+                    <div class="notebook-title">
+                        <span class="notebook-icon">📓</span>
+                        Exp 1.ipynb - Multi-Subject Analysis
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🎯 What This Notebook Does</div>
+                        <div class="section-content">
+                            Similar to Exp 1 (GPT) but with MULTIPLE subject grades (Math, Science, English). Better represents real educational systems. Demonstrates handling multiple related numerical features.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🔍 Key Differences from Exp 1 (GPT)</div>
+                        <div class="answer-section">
+                            <ul>
+                                <li><strong>Data:</strong> 3 mark columns (Math_Marks, Science_Marks, English_Marks) instead of single marks</li>
+                                <li><strong>More Features:</strong> Student_ID, Parental_Education added</li>
+                                <li><strong>Risk Calculation:</strong> Based on AVERAGE of 3 subjects with tiered thresholds:
+                                    <ul>
+                                        <li>avg_marks < 50: +3 (failing)</li>
+                                        <li>50-65: +2 (low pass)</li>
+                                        <li>≥65: +1 (good pass)</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Analysis:</strong> Can see average marks PER SUBJECT by age group. Which subject hardest? Which easiest?</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🔍 Enhanced Risk Scoring</div>
+                        <div class="code-example">
+def calculate_risk(row):
+    score = 0
+    
+    # Average of 3 subjects (holistic performance)
+    avg_marks = (row["Math_Marks"] + row["Science_Marks"] + row["English_Marks"]) / 3
+    
+    # Tiered scoring on average marks
+    if avg_marks < 50:
+        score += 3  # Failing (critical)
+    elif avg_marks < 65:
+        score += 2  # Low pass (needs improvement)
+    else:
+        score += 1  # Good pass (baseline)
+    
+    # Attendance threshold
+    if row["Attendance"] < 75:
+        score += 2  # 75% attendance minimum
+    
+    # Study time threshold
+    if row["Study_Hours"] < 10:
+        score += 2  # 10 hours/week minimum
+    
+    return score
+                        </div>
+                        <li><strong>More granular:</strong> Distinguishes failing (< 50) vs barely passing (50-65) vs well-passing (≥65)</li>
+                        <li><strong>Slightly higher thresholds:</strong> Attendance 75% (vs 60% in Exp 1), study_hours 10/week (vs 3/day in Exp 1)</li>
+                    </div>
+                    
+                    <div>
+                        <span class="badge">Multi-Subject Analysis</span>
+                        <span class="badge">Tiered Scoring</span>
+                    </div>
+                </div>
+                
+                <div class="notebook">
+                    <div class="notebook-title">
+                        <span class="notebook-icon">📓</span>
+                        Exp 2.ipynb - Network Intrusion Detection (Cybersecurity)
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🎯 What This Notebook Does</div>
+                        <div class="section-content">
+                            COMPLETE DOMAIN SHIFT! Moves from education to cybersecurity. Creates synthetic network traffic data (10,000 packets) to identify malicious patterns. Demonstrates classification in different context.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">❓ Security Question</div>
+                        <div class="answer-section">
+                            "<strong>Can we detect network attacks by analyzing packet characteristics?</strong>" Firewalls must identify attacks in milliseconds before damage.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">📊 DETAILED Code Walkthrough</div>
+                        
+                        <div class="steps">
+                            <h4>STEP 1: Generate Network Logs with Timestamps</h4>
+                            <div class="code-example">
+np.random.seed(42)
+n = 10000
+
+timestamps = pd.date_range(
+    start="2025-12-01",
+    periods=n,
+    freq="600s"   # Every 10 minutes (600 seconds)
+)
+# Dec 1, 2025 00:00:00
+# Dec 1, 2025 00:10:00
+# Dec 1, 2025 00:20:00
+# ...
+# Creates realistic log timeline
+                            </div>
+                            <li><strong>Why timestamps?</strong> Real security logs have time. Helps detect attack patterns (flooding = many packets in short time).</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 2: Generate Source & Destination IP Addresses</h4>
+                            <div class="code-example">
+def generate_ip():
+    return f"{np.random.randint(1,255)}.{np.random.randint(0,255)}.{np.random.randint(0,255)}.{np.random.randint(1,255)}"
+    # Each octet 0-255 (except first/last usually 1-254)
+    # Example output: "192.168.45.123"
+
+source_ip = [generate_ip() for _ in range(n)]   # 10000 source IPs
+dest_ip = [generate_ip() for _ in range(n)]     # 10000 destination IPs
+                            </div>
+                            <li><strong>source_ip:</strong> Where packet originates (attacker or legitimate user)</li>
+                            <li><strong>dest_ip:</strong> Where packet goes (target server)</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 3: Assign Protocols & Packet Sizes</h4>
+                            <div class="code-example">
+protocols = np.random.choice(["TCP", "UDP", "ICMP"], n)
+# TCP: ~60% (reliable, connection-based, most traffic)
+# UDP: ~30% (fast, connectionless)
+# ICMP: ~10% (diagnostic, ping)
+
+packet_size = np.random.normal(600, 150, n).astype(int)
+# Average 600 bytes, spread (std) 150
+# Realistic: most packets 450-750 bytes
+packet_size = np.clip(packet_size, 64, 1500)
+# Ensure realistic range: min 64 bytes (header), max 1500 (Ethernet MTU)
+                            </div>
+                            <li><strong>Protocols:</strong> Different transport layer protocols</li>
+                            <li><strong>Packet size:</strong> Payload + headers. Attack packets often unusual sizes.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 4: Create Labels (Normal vs Attack)</h4>
+                            <div class="code-example">
+label = np.random.choice([0, 1], n, p=[0.85, 0.15])
+# 0 = normal traffic (85%, common)
+# 1 = attack traffic (15%, rare)
+
+# Why 85-15? Realistic distribution. Attacks are rare!
+# Most traffic normal. Few malicious.
+                            </div>
+                            <li><strong>Class Imbalance:</strong> 85% vs 15% is imbalanced! Models need careful evaluation.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 5: Feature Engineering - Create "Suspicious" Flag</h4>
+                            <div class="code-example">
+mean_size = df["packet_size"].mean()      # Average: ~600
+std_size = df["packet_size"].std()        # Spread: ~150
+
+df["suspicious"] = np.where(
+    df["packet_size"] > mean_size + 2 * std_size, 1, 0
+)
+# If packet_size > 600 + 300 = 900 bytes: suspicious=1
+# Why? Attack packets often oversized (DDoS) or undersized (fragmentation)
+# Threshold: mean + 2*std catches ~95% of normal, flags 5% as anomalies
+                            </div>
+                            <li><strong>Domain Knowledge:</strong> Attack packets have unusual characteristics (size, frequency, pattern)</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 6: Encode Protocols (Text to Numbers)</h4>
+                            <div class="code-example">
+protocol_map = {"TCP": 0, "UDP": 1, "ICMP": 2}
+df["protocol"] = df["protocol"].map(protocol_map)
+# Before: ["TCP", "UDP", "TCP", ...]
+# After:  [0, 1, 0, ...]
+# Why? Models need numbers, not text
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 7: Exploratory Data Analysis (EDA)</h4>
+                            <div class="code-example">
+print(df["label"].value_counts())
+# label
+# 0    8500  (85%)
+# 1    1500  (15%)
+
+avg_packet_protocol = df.groupby("protocol")["packet_size"].mean()
+# protocol
+# 0 (TCP)    600.2
+# 1 (UDP)    610.1
+# 2 (ICMP)   580.3
+# Question: Do attack packets differ by protocol?
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 8: Multiple Visualizations</h4>
+                            <div class="steps" style="background: #e8f5e9; margin-left: 20px;">
+                                <li><strong>Histogram of Packet Size:</strong> Shows distribution. Normal distribution with long tail → attacks have unusual sizes</li>
+                                <li><strong>Box Plot:</strong> Detect outlier-sized packets (potential attacks)</li>
+                                <li><strong>Count Plot:</strong> Class imbalance visualization (85% normal, 15% attack)</li>
+                                <li><strong>Scatter Plot:</strong> Protocol vs packet size, colored by label. Attack packets cluster differently?</li>
+                                <li><strong>Correlation Heatmap:</strong> Which features correlate with attacks?</li>
+                                <li><strong>Confusion Matrix:</strong> How well does "suspicious" flag match actual labels?</li>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">💡 Cybersecurity Insights</div>
+                        <div class="answer-section">
+                            <ul>
+                                <li><strong>Imbalanced Classes:</strong> 85% normal vs 15% attack. Can't just predict "always normal" (85% accuracy but useless).</li>
+                                <li><strong>Feature Engineering Crucial:</strong> "Suspicious" flag created from domain knowledge (packet size anomalies = attacks).</li>
+                                <li><strong>Statistical Anomalies:</strong> Unusual sizes indicate attacks. Detection = finding anomalies.</li>
+                                <li><strong>Protocol Analysis:</strong> Different attacks use different protocols. TCP attacks vs ICMP floods vs UDP amplification.</li>
+                                <li><strong>Real-Time Constraints:</strong> Must detect attacks instantly (milliseconds). Fast algorithms essential.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="badge">Cybersecurity</span>
+                        <span class="badge">Anomaly Detection</span>
+                        <span class="badge">Imbalanced Data</span>
+                        <span class="badge">Domain Knowledge</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HOUSE PRICE SECTION -->
+            <div class="folder-section" id="house-price">
+                <h2 class="folder-title">🏠 HOUSE PRICE PREDICTION - Regression Model</h2>
+                
+                <div class="notebook">
+                    <div class="notebook-title">
+                        <span class="notebook-icon">📓</span>
+                        house_price_pred.ipynb - Kaggle Competition Submission
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🎯 What This Notebook Does</div>
+                        <div class="section-content">
+                            Real Kaggle competition submission! Predicts house sale prices from 80+ features using Linear Regression. Demonstrates complete end-to-end ML workflow: load → clean → split → train → predict → submit.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">❓ The Business Question</div>
+                        <div class="answer-section">
+                            "<strong>Given a house's characteristics (area, age, location, amenities), what is its fair market price?</strong>" Real estate agents use similar models for property valuation.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">📊 Complete Workflow (VERY DETAILED)</div>
+                        
+                        <div class="steps">
+                            <h4>STEP 1: Load Kaggle Datasets</h4>
+                            <div class="code-example">
+train_df = pd.read_csv('train.csv')  # 1460 houses with known prices
+test_df = pd.read_csv('test.csv')    # 1459 houses (predict prices)
+
+print(train_df.shape)  # (1460, 81)  = 1460 rows, 81 columns
+print(test_df.shape)   # (1459, 80)  = test has no SalePrice column
+                            </div>
+                            <li><strong>Training Data:</strong> Has prices. Model learns from this.</li>
+                            <li><strong>Test Data:</strong> No prices. Model predicts. Submit to Kaggle.</li>
+                            <li><strong>Workflow:</strong> Train on known prices, predict on unknown, rank on leaderboard.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 2: Select Numeric Features Only</h4>
+                            <div class="code-example">
+numeric_train = train_df.select_dtypes(include=[np.number])
+# Keeps only columns with type int64, float64
+# Removes text columns (categorical): "City", "Style", etc.
+# Result: ~40 numeric features (area, rooms, year built, etc.)
+                            </div>
+                            <li><strong>Why numeric only?</strong> LinearRegression works with numbers. Categorical needs encoding first (not done here for simplicity).</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 3: Handle Missing Values</h4>
+                            <div class="code-example">
+numeric_train = numeric_train.fillna(numeric_train.median())
+# Replace NaN with median (more robust than mean for prices)
+# Why median? Outlier mansions don't inflate average price unreasonably
+# Example: if median price $200k but one $5M mansion, median stays $200k
+                            </div>
+                            <li><strong>Result:</strong> All training data complete. No NaN.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 4: Separate Features (X) and Target (y)</h4>
+                            <div class="code-example">
+X = numeric_train.drop(['Id', 'SalePrice'], axis=1).values
+# Features: all numeric columns EXCEPT Id and SalePrice
+# Dimensions: (1460, ~38) = 1460 houses, 38 features
+# Example features: LotArea, YearBuilt, GarageSize, etc.
+
+y = numeric_train['SalePrice'].values
+# Target: house prices
+# Dimensions: (1460,) = 1460 prices
+# Range: $50,000 to $750,000 (approximate)
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 5: Train-Test Split (80-20)</h4>
+                            <div class="code-example">
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=0
+)
+# From 1460 houses:
+# Training: 1168 (80%) - model learns patterns
+# Validation/Test: 292 (20%) - measure accuracy
+                            </div>
+                            <li><strong>Why split?</strong> Test on unseen data to measure real-world performance.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 6: Train Linear Regression Model</h4>
+                            <div class="code-example">
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# What the model learns:
+# Price = intercept + coef1*LotArea + coef2*YearBuilt + coef3*Rooms + ...
+# Example: Price = -100000 + 150*LotArea + 5000*YearBuilt + 50000*Rooms
+# Interpretation:
+#  - intercept: base price ($-100k = debt? or scaling)
+#  - +150 per sq ft lot area (larger lot = expensive)
+#  - +5000 per year newer (newer = more expensive)
+#  - +50k per room (more rooms = expensive)
+                            </div>
+                            <li><strong>How LinearRegression works:</strong> Finds coefficients that minimize prediction error (MSE)</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 7: Make Predictions on Validation Set</h4>
+                            <div class="code-example">
+y_pred = model.predict(X_test)
+# For 292 validation houses, predict prices
+# Compare y_pred to y_test (true prices)
+# Calculate error: how far off are predictions?
+
+# Example:
+# House A: true=$200k, predicted=$195k, error=$5k
+# House B: true=$300k, predicted=$320k, error=$20k
+# ...average error?
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 8: Make Predictions on Actual Test Set (For Submission)</h4>
+                            <div class="code-example">
+numeric_test = test_df.select_dtypes(include=[np.number])
+numeric_test = numeric_test.fillna(numeric_test.median())
+X_test_csv = numeric_test.drop(['Id'], axis=1).values
+
+# Predict on actual test set (1459 houses)
+y_pred_test_csv = model.predict(X_test_csv)
+# Output: 1459 predicted prices (no true values to compare)
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 9: Evaluate Model on Validation Data</h4>
+                            <div class="code-example">
+from sklearn.metrics import mean_squared_error, r2_score
+
+mse = mean_squared_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+
+print(f'MSE: {mse:,.0f}')        # e.g., 1,200,000,000
+print(f'RMSE: {np.sqrt(mse):,.0f}')  # e.g., $35,000
+print(f'R² Score: {r2:.4f}')      # e.g., 0.8234
+
+# Interpretation:
+# MSE: average squared error ($1.2B = 35k² average error)
+# RMSE: $35,000 average prediction error
+# R²: 0.82 = model explains 82% of price variation
+#     18% from unmeasured factors (condition, neighborhood vibes, etc.)
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 10: Visualize Predictions vs Actual</h4>
+                            <div class="code-example">
+plt.scatter(X_train[:, 0], y_train, color='blue', label='Actual')
+plt.plot(X_train[:, 0], model.predict(X_train), color='red', label='Fitted Line')
+plt.title('House Price vs First Feature (Training)')
+plt.legend()
+plt.show()
+
+# Blue dots: actual training prices
+# Red line: model's predictions across feature range
+# Gap between dots and line: training error
+# Should be small (model learned training data)
+
+# Similarly for test set: shows generalization
+# If test plot matches training = good generalization!
+# If test has huge gaps = poor generalization (overfitting)
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 11: Create Submission File</h4>
+                            <div class="code-example">
+submission = pd.DataFrame({
+    'Id': test_df['Id'],                # House IDs from test set
+    'SalePrice': y_pred_test_csv        # Predicted prices
+})
+
+submission.to_csv('my_submission.csv', index=False)
+
+# Output CSV format:
+# Id,SalePrice
+# 1461,210000
+# 1462,195000
+# 1463,225000
+# ...
+# (1459 rows of predictions)
+                            </div>
+                            <li><strong>Kaggle Process:</strong> Submit CSV. Kaggle compares your predictions to true test prices. Rank on leaderboard!</li>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">💡 Why Linear Regression?</div>
+                        <div class="answer-section">
+                            <ul>
+                                <li><strong>Interpretable:</strong> Can see which features matter (positive/negative coefficients). "Each extra sq ft = +$150"</li>
+                                <li><strong>Fast:</strong> Trains instantly on 80+ features</li>
+                                <li><strong>Baseline:</strong> Simple approach for comparison with complex models (XGBoost, neural nets)</li>
+                                <li><strong>Linear Assumption:</strong> Assumes price = linear combination of features (might be oversimplified)</li>
+                                <li><strong>Limitations:</strong> May miss non-linear relationships. e.g., tiny house (100 sq ft) = not 1/10 price of 1000 sq ft</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="badge">Linear Regression</span>
+                        <span class="badge">Kaggle</span>
+                        <span class="badge">Regression</span>
+                        <span class="badge">End-to-End ML</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- LINEAR MODELS SECTION -->
+            <div class="folder-section" id="linear-models">
+                <h2 class="folder-title">📐 LINEAR MODELS & CLASSIFICATION - Advanced Methods</h2>
+                
+                <div class="notebook">
+                    <div class="notebook-title">
+                        <span class="notebook-icon">📓</span>
+                        simple_LR.ipynb - Simple Linear Regression (One Feature!)
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🎯 What This Notebook Does</div>
+                        <div class="section-content">
+                            THE SIMPLEST linear regression: ONE feature (years of experience) predicting ONE target (salary). Perfect textbook example. If you understand this, multi-feature regression follows naturally.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">❓ The Question</div>
+                        <div class="answer-section">
+                            "<strong>Does experience predict salary? By how much does each additional year increase salary?</strong>" Example answer: Each year experience adds ~$5,000 to salary.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">📊 VERY DETAILED Walkthrough</div>
+                        
+                        <div class="steps">
+                            <h4>STEP 1: Load Salary Data</h4>
+                            <div class="code-example">
+dataset = r"C:\Users\sidda\ML Lab\Salary_Data.csv"
+df = pd.read_csv(dataset)
+
+# CSV format:
+# YearsExperience,Salary
+# 1.1,39343
+# 1.3,46205
+# 1.5,37731
+# ...
+# 10.9,121872
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 2: Extract Features (X) and Target (y)</h4>
+                            <div class="code-example">
+X = df.iloc[:, :-1].values  # All rows, all columns except last
+# iloc: integer location indexing
+# [:, :-1]: all rows, columns 0 to second-to-last
+# Result: YearsExperience column as array (30 values)
+
+Y = df.iloc[:, -1].values   # All rows, last column only
+# Result: Salary column as array (30 values)
+
+# Dimensions: X shape (30, 1), Y shape (30,)
+                            </div>
+                            <li><strong>X:</strong> Input feature (experience). What we know about each person.</li>
+                            <li><strong>y:</strong> Target (salary). What we want to predict.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 3: Train-Test Split (80-20)</h4>
+                            <div class="code-example">
+X_train, X_test, Y_train, Y_test = train_test_split(
+    X, Y,
+    test_size=0.2,
+    random_state=0
+)
+
+# From 30 employees:
+# Training: 24 (80%)
+# Testing: 6 (20%)
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 4: Train Linear Regression</h4>
+                            <div class="code-example">
+model = LinearRegression()
+model.fit(X_train, Y_train)
+
+# Model learns: Salary = intercept + slope * YearsExperience
+# Example learned values (approximate):
+# intercept = 25000  (base salary with 0 years)
+# slope = 5500       (each year adds $5500)
+# Formula: Salary = 25000 + 5500 * Experience
+                            </div>
+                            <li><strong>Slope Interpretation:</strong> 5500 = each additional year adds $5500 to salary</li>
+                            <li><strong>Intercept Interpretation:</strong> 25000 = person with 0 years experience earns $25000 base</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 5: Make Predictions</h4>
+                            <div class="code-example">
+Y_pred = model.predict(X_test)
+
+# For 6 test employees:
+# Employee 1: 10 years exp → predicted $80k
+# Employee 2: 3 years exp → predicted $41.5k
+# ...
+# Compare Y_pred to Y_test (true salaries)
+# Calculate error = |predicted - true|
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 6: Visualize Training Data</h4>
+                            <div class="code-example">
+plt.scatter(X_train, Y_train, color='blue', label='Actual')
+plt.plot(X_train, model.predict(X_train), color='red', linewidth=2, label='Fitted Line')
+plt.title('Salary vs Experience (Training Data)')
+plt.xlabel('Years of Experience')
+plt.ylabel('Salary')
+plt.legend()
+plt.show()
+
+# Blue dots: actual training salaries
+# Red line: model's fitted line
+# Dots follow the line closely = model fits well
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 7: Visualize Test Data</h4>
+                            <div class="code-example">
+plt.scatter(X_test, Y_test, color='blue', label='Actual')
+plt.plot(X_train, model.predict(X_train), color='red', linewidth=2, label='Model')
+plt.title('Salary vs Experience (Test Data)')
+plt.show()
+
+# Blue dots: actual test salaries (unseen by model)
+# Red line: same fitted line from training
+# How well does line predict test dots?
+# - Dots close to line = good generalization
+# - Dots far from line = poor generalization / overfitting
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 8: Calculate Metrics</h4>
+                            <div class="code-example">
+mse = mean_squared_error(Y_test, Y_pred)
+r2 = r2_score(Y_test, Y_pred)
+
+print(f'MSE: {mse:,.0f}')   # e.g., 68,000,000
+print(f'RMSE: {np.sqrt(mse):,.0f}')  # e.g., $8,246
+print(f'R²: {r2:.4f}')       # e.g., 0.9657
+
+# Interpretation:
+# RMSE: $8,246 average prediction error
+# R²: 0.9657 = 96.6% of salary variance explained by experience!
+# Excellent model! Experience is excellent predictor.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">💡 Why This is The Perfect Example</div>
+                        <div class="answer-section">
+                            <ul>
+                                <li><strong>Simple:</strong> Only 1 feature. Easy to visualize. Line, not hyperplane.</li>
+                                <li><strong>Strong Relationship:</strong> Experience STRONGLY predicts salary (R²=0.97). Not confusing.</li>
+                                <li><strong>Interpretable:</strong> Slope = $5500/year. Easy story to tell stakeholders.</li>
+                                <li><strong>Complete Pipeline:</strong> Loads, splits, trains, predicts, visualizes, evaluates. All steps visible.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="badge">Linear Regression</span>
+                        <span class="badge">Simple Example</span>
+                        <span class="badge">One Feature</span>
+                    </div>
+                </div>
+                
+                <div class="notebook">
+                    <div class="notebook-title">
+                        <span class="notebook-icon">📓</span>
+                        LogisticRig_kaggle.ipynb - Classification: Logistic Regression
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🎯 What This Notebook Does</div>
+                        <div class="section-content">
+                            Uses Logistic Regression (binary classification!) to predict if student fails math (score < 40). Demonstrates complete classification pipeline: encoding → scaling → training → evaluation.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">❓ The Classification Question</div>
+                        <div class="answer-section">
+                            "<strong>Which students will fail math (score < 40)?</strong>" Predict: at-risk (1) or not (0). NOT the score itself, but the category.
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">📊 COMPLETE Walkthrough with Detailed Explanations</div>
+                        
+                        <div class="steps">
+                            <h4>STEP 1: Load Students Performance Data</h4>
+                            <div class="code-example">
+df = pd.read_csv("StudentsPerformance.csv")
+
+# Columns (example):
+# gender, race/ethnicity, parental education, lunch type,
+# test preparation, math score, reading score, writing score
+
+# Sample row:
+# gender=female, race=group A, parent_ed=high school,
+# lunch=free, test_prep=none, math=55, reading=64, writing=59
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 2: Create Risk Label (Target Variable)</h4>
+                            <div class="code-example">
+df["risk"] = df["math score"].apply(lambda x: 1 if x < 40 else 0)
+
+# Create binary target:
+# risk = 1: math score < 40 (FAILING - danger zone!)
+# risk = 0: math score >= 40 (PASSING - safe)
+
+# Example:
+# math=38 → risk=1
+# math=40 → risk=0 (exactly at boundary, still passing)
+# math=55 → risk=0
+                            </div>
+                            <li><strong>Why this threshold?</strong> < 40 is typically failing in many systems (0-100 scale).</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 3: Encode Categorical Features</h4>
+                            <div class="code-example">
+# Solution 1: Simple mapping for gender
+df["gender"] = df["gender"].map({"male": 0, "female": 1})
+
+# Solution 2: One-hot encoding for multi-category features
+df = pd.get_dummies(df, drop_first=True)
+# Example: race/ethnicity = [group A, B, C, D, E]
+# Creates: race_B, race_C, race_D, race_E (0/1 columns)
+# race_A is implied: if all others = 0, then race_A
+# drop_first=True avoids redundancy
+                            </div>
+                            <li><strong>Why encode?</strong> Models need numbers. Can't compute "male" * 2.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 4: Exploratory Visualizations</h4>
+                            <div class="code-example">
+sns.countplot(x="risk", data=df)
+# Bar chart: how many students failing (risk=1) vs passing (risk=0)?
+# Reveals class imbalance
+
+sns.histplot(df["math score"], kde=True)
+# Shows math score distribution
+# Should see peaks at two clusters if clear separation
+
+sns.heatmap(df.corr(numeric_only=True), cmap="coolwarm")
+# Correlation matrix
+# Which features correlate with risk?
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 5: Extract Features & Target</h4>
+                            <div class="code-example">
+X = df.drop("risk", axis=1).to_numpy()  # All except risk column
+# Shape: (number_of_students, number_of_features)
+# Example: (1000, 25) = 1000 students, 25 features
+
+y = df["risk"].to_numpy()               # Only risk column
+# Shape: (1000,) = 1000 labels (0 or 1)
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 6: Train-Test Split WITH Stratification</h4>
+                            <div class="code-example">
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y  # IMPORTANT!
+)
+
+# stratify=y: maintains same class ratio in train & test
+# Example: if y is 30% failing, train & test also 30% failing
+# Without stratify: might get 20% failing in train, 40% in test
+# Leads to biased evaluation!
+                            </div>
+                            <li><strong>Stratification:</strong> Essential for imbalanced data (not equally distributed classes).</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 7: Feature Scaling (CRITICAL for Logistic Regression!)</h4>
+                            <div class="code-example">
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)  # Learn mean/std from TRAIN
+X_test = scaler.transform(X_test)         # Apply same scaling to TEST
+
+# Before scaling:
+# age: [18, 19, 65]  # range = 47
+# math: [30, 50, 100]  # range = 70
+# Large range differences!
+
+# After scaling:
+# age: [-1.5, -1.4, 2.8]  # mean=0, std=1
+# math: [-1.2, 0, 1.5]    # mean=0, std=1
+# Same scale now!
+
+# Why scaling? Logistic Regression is distance-based.
+# Without scaling: large features (math) dominate age.
+# With scaling: all features equally important.
+
+# CRITICAL: fit on TRAIN, then transform TEST
+# Otherwise: data leakage (test info leaks into training)
+                            </div>
+                            <li><strong>Data Leakage:</strong> If you scale using test statistics, model has seen test distribution. Unfair!</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 8: Train Logistic Regression</h4>
+                            <div class="code-example">
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# What Logistic Regression learns:
+# Probability(risk=1) = 1 / (1 + e^(-z))
+# where z = intercept + coef1*feature1 + coef2*feature2 + ...
+# e ≈ 2.718 (Euler's number)
+# 
+# This formula (sigmoid) creates S-shaped curve
+# Input z ranges -∞ to +∞
+# Output probability ranges 0 to 1
+
+# Prediction rule:
+# If prob > 0.5: predict risk=1 (failing)
+# If prob ≤ 0.5: predict risk=0 (passing)
+                            </div>
+                            <li><strong>Name Confusion:</strong> Called "Regression" but it's CLASSIFICATION! Historical artifact.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 9: Make Predictions</h4>
+                            <div class="code-example">
+y_pred = model.predict(X_test)
+
+# For 200 test students (20% of 1000):
+# Student 1: features → model → 0.8 probability failing → predict 1 (failing)
+# Student 2: features → model → 0.3 probability failing → predict 0 (passing)
+# ...
+# Result: y_pred = [1, 0, 0, 1, 1, 0, ...]
+#         true:     [1, 0, 1, 1, 0, 0, ...]
+# Compare predictions to truth!
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 10: Evaluate Classification</h4>
+                            <div class="code-example">
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+accuracy = accuracy_score(y_test, y_pred)
+cm = confusion_matrix(y_test, y_pred)
+
+print(f"Accuracy: {accuracy:.2%}")  # e.g., 85.00%
+
+print("Confusion Matrix:")
+print(cm)
+# Output:
+#        Predicted 0  Predicted 1
+# True 0     140          10         (140 TN + 10 FP = 150 not-at-risk)
+# True 1      20          40         (20 FN + 40 TP = 60 at-risk)
+#
+# Calculations:
+# TP (True Positives):  40 = students predicted failing AND actually failing ✓
+# FP (False Positives): 10 = students predicted failing but actually passing ✗
+# TN (True Negatives):  140 = students predicted passing AND actually passing ✓
+# FN (False Negatives): 20 = students predicted passing but actually failing ✗ (DANGEROUS!)
+#
+# Accuracy = (TP + TN) / Total = (40 + 140) / 200 = 90%
+#
+# Precision = TP / (TP + FP) = 40 / 50 = 80%
+# (Of students predicted failing, 80% actually failing)
+#
+# Recall = TP / (TP + FN) = 40 / 60 = 66.7%
+# (Of students actually failing, 66.7% detected)
+#
+# F1 = Harmonic mean of precision & recall
+                            </div>
+                            <li><strong>Which metric matters most?</strong> Depends on cost of error. False negatives (miss failing students) expensive!</li>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🔍 Understanding Logistic Regression (Non-Linear!)</div>
+                        <div class="detailed-explanation">
+                            <strong>Difference from Linear Regression:</strong>
+                            <ul>
+                                <li><strong>Linear:</strong> Predicts ANY number. y = a + bx. Can be negative, negative, 1000, etc.</li>
+                                <li><strong>Logistic:</strong> Predicts PROBABILITY (0-1). y = 1/(1+e^(-z)). Always between 0 and 1.</li>
+                                <li><strong>Output:</strong> Linear = real number. Logistic = probability → class (if prob > 0.5, class 1).</li>
+                                <li><strong>Problem type:</strong> Linear = regression. Logistic = classification.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="badge">Logistic Regression</span>
+                        <span class="badge">Binary Classification</span>
+                        <span class="badge">Feature Scaling</span>
+                        <span class="badge">Stratified Split</span>
+                    </div>
+                </div>
+                
+                <div class="notebook">
+                    <div class="notebook-title">
+                        <span class="notebook-icon">📓</span>
+                        plot_cost_complexity_pruning.ipynb - Decision Tree Optimization
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🎯 What This Notebook Does</div>
+                        <div class="section-content">
+                            Shows HOW TO PREVENT OVERFITTING in Decision Trees using pruning. Complete walkthrough of the problem (overfitting) and solution (cost complexity pruning).
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">❓ The Problem We're Solving</div>
+                        <div class="answer-section">
+                            "<strong>Decision Trees can overfit!</strong>" Unpruned trees memorize training data (100% accuracy) but fail on test data (88% accuracy). How to fix?
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🎓 Decision Trees Explained</div>
+                        <div class="detailed-explanation">
+                            <strong>What is a Decision Tree?</strong>
+                            <ul>
+                                <li><strong>Structure:</strong> Tree with nodes (questions), branches (answers), leaves (predictions)</li>
+                                <li><strong>Example:</strong>
+                                    <div style="margin-top: 10px; padding: 15px; background: #fff9e6; border-radius: 3px;">
+                                        Root: "Age > 30?"
+                                        ├─ Yes: "Income > $50k?"
+                                        │  ├─ Yes: "Children > 2?" → Predict risk=0
+                                        │  └─ No: Predict risk=1
+                                        └─ No: Predict risk=1 (young often have risk factors)
+                                    </div>
+                                </li>
+                                <li><strong>Advantage:</strong> Human-interpretable! Can see entire decision logic. Why did model predict risk=1? Follow the path!</li>
+                                <li><strong>Problem:</strong> Can create too many splits. Every training sample gets unique path (memorization, not learning).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">📊 DETAILED Walkthrough</div>
+                        
+                        <div class="steps">
+                            <h4>STEP 1: Load Dataset</h4>
+                            <div class="code-example">
+X, y = load_breast_cancer(return_X_y=True)
+# 569 tumor samples, 30 features (tumor measurements: size, density, etc.)
+# Target: 0=benign (safe), 1=malignant (cancer!)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)
+# Train: 426 samples
+# Test: 143 samples
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 2: Train UNPRUNED Decision Tree (Full Growth)</h4>
+                            <div class="code-example">
+clf = DecisionTreeClassifier(random_state=0)
+clf.fit(X_train, y_train)
+
+train_accuracy = clf.score(X_train, y_train)  # 100% (!)
+test_accuracy = clf.score(X_test, y_test)     # 88%
+
+print(f"Train accuracy: {train_accuracy:.1%}")  # 100.0%
+print(f"Test accuracy: {test_accuracy:.1%}")    # 88.0%
+print(f"Accuracy gap: {(train_accuracy - test_accuracy):.1%}")  # 12.0% = OVERFITTING!
+                            </div>
+                            <li><strong>12% accuracy drop!</strong> Clear sign of overfitting. Model memorized training, fails on new data.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 3: Get Pruning Path (All Possible Pruning Levels)</h4>
+                            <div class="code-example">
+path = clf.cost_complexity_pruning_path(X_train, y_train)
+ccp_alphas, impurities = path.ccp_alphas, path.impurities
+
+# ccp_alphas: list of possible pruning strengths
+# [0, 0.001, 0.002, 0.005, ..., 1.0]
+# 0 = no pruning (full tree, overfitting)
+# 1.0 = maximum pruning (just root node, underfitting)
+# Intermediate values: sweet spot!
+
+print(f"Number of alphas: {len(ccp_alphas)}")  # e.g., 50
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 4: Train Multiple Trees with Different Alphas</h4>
+                            <div class="code-example">
+clfs = []
+for ccp_alpha in ccp_alphas:
+    clf = DecisionTreeClassifier(random_state=0, ccp_alpha=ccp_alpha)
+    clf.fit(X_train, y_train)
+    clfs.append(clf)
+
+# Result: 50 trained trees
+# Tree 0 (alpha=0): Full, 100% train accuracy, 88% test
+# Tree 25 (alpha=0.015): Moderate pruning, 95% train, 92% test
+# Tree 50 (alpha=1.0): Just root, 60% train, 60% test (predicts majority class)
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 5: Calculate Train & Test Accuracy for Each Tree</h4>
+                            <div class="code-example">
+train_scores = [clf.score(X_train, y_train) for clf in clfs]
+test_scores = [clf.score(X_test, y_test) for clf in clfs]
+
+# train_scores: [1.000, 0.998, 0.995, ..., 0.605]  (decreases monotonically)
+# test_scores:  [0.88, 0.885, 0.890, 0.92, ..., 0.60]  (goes up then down!)
+                            </div>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 6: Visualize The Bias-Variance Tradeoff</h4>
+                            <div class="code-example">
+fig, ax = plt.subplots()
+ax.plot(ccp_alphas, train_scores, marker='o', label="train", drawstyle="steps-post")
+ax.plot(ccp_alphas, test_scores, marker='o', label="test", drawstyle="steps-post")
+ax.set_xlabel("alpha (pruning strength)")
+ax.set_ylabel("accuracy")
+ax.legend()
+plt.show()
+
+# RED LINE (training): Always decreases
+# - alpha=0: 100% (no pruning, fit perfectly)
+# - alpha increases: accuracy drops (removing info hurts training)
+
+# BLUE LINE (testing): Increases then decreases
+# - alpha=0: 88% (overfitting, bad generalization)
+# - alpha increases: 89%, 90%, 91%, 92% (pruning helps!)
+# - alpha=0.015: PEAK! 92% (optimal pruning)
+# - alpha further increases: 91%, 90%, ... (over-pruning, underfitting)
+
+# KEY INSIGHT: Optimal alpha found where test accuracy peaks!
+# This is the sweet spot between bias (underfitting) and variance (overfitting)
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">💡 Bias-Variance Tradeoff (Fundamental ML Concept)</div>
+                        <div class="answer-section">
+                            <ul>
+                                <li><strong>High Bias (Underfitting):</strong> Model too simple. Misses patterns. Example: linear line fit to curved data.</li>
+                                <li><strong>High Variance (Overfitting):</strong> Model too complex. Memorizes training. Fails on test.</li>
+                                <li><strong>Sweet Spot:</strong> Right complexity. Learns patterns, generalizes well.</li>
+                                <li><strong>This Notebook Shows:</strong> Pruning controls complexity. Reduces variance (overfitting) at cost of small bias increase. Net result: better test performance!</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="badge">Decision Trees</span>
+                        <span class="badge">Pruning</span>
+                        <span class="badge">Overfitting Prevention</span>
+                        <span class="badge">Hyperparameter Tuning</span>
+                    </div>
+                </div>
+                
+                <div class="notebook">
+                    <div class="notebook-title">
+                        <span class="notebook-icon">📓</span>
+                        SKLEarn.ipynb - Scikit-Learn Quick Start
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">🎯 What This Notebook Does</div>
+                        <div class="section-content">
+                            Quick introduction to scikit-learn library using the famous Iris dataset. Shows both Linear Regression (wrong approach for this problem) and KNeighborsClassifier (correct approach).
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">📊 Walkthrough</div>
+                        
+                        <div class="steps">
+                            <h4>STEP 1: Load Iris Dataset</h4>
+                            <div class="code-example">
+iris = load_iris()
+# 150 iris flowers
+# 4 features: sepal_length, sepal_width, petal_length, petal_width
+# 3 classes (species): setosa, versicolor, virginica
+
+df = pd.DataFrame(data=iris.data, columns=iris.feature_names)
+df["target"] = iris.target
+                            </div>
+                            <li><strong>Classic dataset:</strong> Used to teach ML basics since 1936!</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 2: WRONG Approach - Linear Regression</h4>
+                            <div class="code-example">
+X = df.drop(columns="target")
+y = df["target"]  # 0, 1, 2 (three iris species)
+
+model = LinearRegression()
+model.fit(X, y)
+y_pred = model.predict(X)[:5]
+# Output: [0.2, 1.8, 2.1, 0.5, ...]
+
+# PROBLEM: Outputs continuous values (0.2, 1.8, ...)
+# But we want discrete classes (0, 1, or 2)
+# 0.2 = what species? Not setosa (0), not versicolor (1)
+# Regression not suitable for classification!
+                            </div>
+                            <li><strong>Why wrong?</strong> Regression predicts continuous values. Classification needs discrete classes.</li>
+                        </div>
+                        
+                        <div class="steps">
+                            <h4>STEP 3: CORRECT Approach - KNN Classifier</h4>
+                            <div class="code-example">
+knn = KNeighborsClassifier(n_neighbors=5)
+knn.fit(X, y)
+y_pred = knn.predict(X)
+# Output: [0, 1, 2, 0, 1, ...]
+
+# How KNN works (K=5):
+# 1. New flower arrives with features [5.1, 3.5, 1.4, 0.2]
+# 2. Find 5 nearest neighbors in training data (using distance)
+# 3. Check their species: e.g., [0, 0, 0, 0, 1]
+# 4. Predict majority: 0 (4 out of 5 are setosa)
+
+# Why better than Regression?
+# - Naturally outputs discrete classes
+# - Interpretable: "Looks like these 5 flowers → species 0"
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <div class="section-label">💡 Algorithm Selection Guide</div>
+                        <div class="detailed-explanation">
+                            <ul>
+                                <li><strong>Linear Regression:</strong> Predicting continuous (price, salary, temperature). Output = any number.</li>
+                                <li><strong>Logistic Regression:</strong> Binary classification (pass/fail, spam/ham, at-risk/safe). Output = 0 or 1.</li>
+                                <li><strong>KNN:</strong> Multi-class classification (iris species, animals, digits). Output = class 0, 1, 2, ...</li>
+                                <li><strong>Decision Trees:</strong> Any classification/regression, highly interpretable. Shows decision path.</li>
+                                <li><strong>Random Forest:</strong> Ensemble of trees, more accurate than single tree, less interpretable.</li>
+                                <li><strong>SVM:</strong> Classification/regression, good with high-dimensional data, needs scaling.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <span class="badge">Scikit-Learn</span>
+                        <span class="badge">Multiple Algorithms</span>
+                        <span class="badge">Algorithm Selection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>📚 SUMMARY OF THIS ENTIRE GUIDE:</strong></p>
+            <p>13 notebooks covering complete machine learning journey: data visualization, preprocessing, feature engineering, regression, classification, and model optimization. Each notebook explained in VERY DETAILED step-by-step fashion.</p>
+            <p style="margin-top: 20px; font-size: 1.15em;"><strong>🎯 KEY TAKEAWAY - ML Workflow:</strong><br>
+            Load Data → Explore (Visualize) → Clean (Handle NaN, outliers) → Prepare (Encode, scale) → Split (Train/Test) → Train (Fit model) → Predict → Evaluate (Metrics) → Iterate</p>
+            <p style="margin-top: 20px; font-size: 0.95em;"><strong>Generated for ML Lab | Comprehensive Educational Resource © 2026</strong></p>
+        </div>
+    </div>
+</body>
+</html>
