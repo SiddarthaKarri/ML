@@ -1,0 +1,287 @@
+// CASE STUDY 4 - Food Delivery Orders with Item Arrays (MongoDB)
+
+
+// Q1: Create database and insert at least 6 orders with items and deliveryUpdates arrays
+use FoodAppDB
+
+db.orders.insertMany([
+  {
+    orderId: 501, customer: "Ravi", restaurant: "Spicy Hut",
+    items: [
+      { itemName: "Biryani", quantity: 2, price: 280 },
+      { itemName: "Coke",    quantity: 2, price: 50 },
+      { itemName: "Raita",   quantity: 1, price: 40 }
+    ],
+    deliveryUpdates: ["Order Placed", "Preparing", "Out for Delivery", "Delivered"]
+  },
+  {
+    orderId: 502, customer: "Sita", restaurant: "Pizza Hub",
+    items: [
+      { itemName: "Margherita Pizza", quantity: 1, price: 350 },
+      { itemName: "Garlic Bread",     quantity: 2, price: 150 },
+      { itemName: "Pepsi",            quantity: 3, price: 60 }
+    ],
+    deliveryUpdates: ["Order Placed", "Baking", "Out for Delivery"]
+  },
+  {
+    orderId: 503, customer: "Kiran", restaurant: "Dosa Plaza",
+    items: [
+      { itemName: "Masala Dosa",   quantity: 2, price: 90 },
+      { itemName: "Filter Coffee", quantity: 1, price: 40 }
+    ],
+    deliveryUpdates: ["Order Placed", "Preparing", "Delivered"]
+  },
+  {
+    orderId: 504, customer: "Anjali", restaurant: "Spicy Hut",
+    items: [
+      { itemName: "Biryani",      quantity: 1, price: 280 },
+      { itemName: "Paneer Tikka", quantity: 2, price: 220 }
+    ],
+    deliveryUpdates: ["Order Placed", "Preparing"]
+  },
+  {
+    orderId: 505, customer: "Rahul", restaurant: "Burger King",
+    items: [
+      { itemName: "Veg Burger", quantity: 3, price: 120 },
+      { itemName: "Fries",      quantity: 2, price: 90 },
+      { itemName: "Shake",      quantity: 1, price: 140 }
+    ],
+    deliveryUpdates: ["Order Placed", "Packed", "Out for Delivery", "Delivered"]
+  },
+  {
+    orderId: 506, customer: "Meena", restaurant: "Chinese Wok",
+    items: [
+      { itemName: "Fried Rice", quantity: 1, price: 180 },
+      { itemName: "Manchurian", quantity: 2, price: 160 }
+    ],
+    deliveryUpdates: ["Order Placed", "Preparing", "Out for Delivery"]
+  }
+])
+
+// Q2: Positional projection operator ($) to display the matching array element for "Biryani"
+db.orders.find(
+  { "items.itemName": "Biryani" },
+  { orderId: 1, customer: 1, "items.$": 1, _id: 0 }
+)
+
+// Q3: $elemMatch in projection to return the first array element with quantity > 1
+db.orders.find(
+  { orderId: 502 },
+  { orderId: 1, customer: 1, items: { $elemMatch: { quantity: { $gt: 1 } } }, _id: 0 }
+)
+
+// Q4a: $slice (positive) to display only the first 2 items
+db.orders.find(
+  { orderId: 501 },
+  { orderId: 1, items: { $slice: 2 }, _id: 0 }
+)
+
+// Q4b: $slice (negative) to display only the last 2 delivery updates
+db.orders.find(
+  { orderId: 501 },
+  { orderId: 1, deliveryUpdates: { $slice: -2 }, _id: 0 }
+)
+
+
+
+//CASE STUDY 5 - Retail Sales Summary (MongoDB)
+
+// Q1: Create database and insert at least 10 sales documents across branches and categories
+use SupermarketDB
+
+db.sales.insertMany([
+  { billNo: 1,  branch: "Vizag",      category: "Electronics", product: "Mouse",    quantity: 2, unitPrice: 500,  discount: 50,  salesperson: "Ravi" },
+  { billNo: 2,  branch: "Vizag",      category: "Groceries",   product: "Rice",     quantity: 4, unitPrice: 100,  discount: 20,  salesperson: "Ravi" },
+  { billNo: 3,  branch: "Vizag",      category: "Clothing",    product: "Shirt",    quantity: 2, unitPrice: 800,  discount: 100, salesperson: "Sita" },
+  { billNo: 4,  branch: "Vizag",      category: "Electronics", product: "Keyboard", quantity: 1, unitPrice: 1000, discount: 50,  salesperson: "Sita" },
+  { billNo: 5,  branch: "Hyderabad",  category: "Groceries",   product: "Oil",      quantity: 3, unitPrice: 200,  discount: 30,  salesperson: "Kiran" },
+  { billNo: 6,  branch: "Hyderabad",  category: "Clothing",    product: "Jeans",    quantity: 1, unitPrice: 1500, discount: 100, salesperson: "Kiran" },
+  { billNo: 7,  branch: "Hyderabad",  category: "Electronics", product: "Mouse",    quantity: 3, unitPrice: 500,  discount: 50,  salesperson: "Anjali" },
+  { billNo: 8,  branch: "Vijayawada", category: "Groceries",   product: "Sugar",    quantity: 5, unitPrice: 60,   discount: 10,  salesperson: "Rahul" },
+  { billNo: 9,  branch: "Vijayawada", category: "Clothing",    product: "Shirt",    quantity: 2, unitPrice: 900,  discount: 100, salesperson: "Rahul" },
+  { billNo: 10, branch: "Vijayawada", category: "Electronics", product: "Charger",  quantity: 2, unitPrice: 600,  discount: 50,  salesperson: "Meena" }
+])
+
+// Q2: Calculate total sales and average bill value for each branch using $sum and $avg
+db.sales.aggregate([
+  {
+    $group: {
+      _id: "$branch",
+      totalSales: { $sum: { $multiply: ["$quantity", "$unitPrice"] } },
+      avgBillValue: { $avg: { $multiply: ["$quantity", "$unitPrice"] } }
+    }
+  }
+])
+
+// Q3: Find minimum and maximum transaction value for each branch using $min and $max
+db.sales.aggregate([
+  {
+    $group: {
+      _id: "$branch",
+      minTransaction: { $min: { $multiply: ["$quantity", "$unitPrice"] } },
+      maxTransaction: { $max: { $multiply: ["$quantity", "$unitPrice"] } }
+    }
+  }
+])
+
+// Q4: Group sales by category and collect product names using $push
+db.sales.aggregate([
+  {
+    $group: {
+      _id: "$category",
+      productsSold: { $push: "$product" }
+    }
+  }
+])
+
+// Q5: Use $addToSet to produce distinct salesperson names for each branch
+db.sales.aggregate([
+  {
+    $group: {
+      _id: "$branch",
+      distinctSalespersons: { $addToSet: "$salesperson" }
+    }
+  }
+])
+
+
+// CASE STUDY 6 - University Examination Analytics (MongoDB)
+
+// Q1: Create database and insert at least 12 marks documents
+use UniversityDB
+
+db.marks.insertMany([
+  { studentId: 101, studentName: "Ravi",   section: "A", subject: "DBMS", marks: 85, semester: 5, examType: "External" },
+  { studentId: 102, studentName: "Sita",   section: "A", subject: "DBMS", marks: 92, semester: 5, examType: "External" },
+  { studentId: 103, studentName: "Kiran",  section: "B", subject: "DBMS", marks: 78, semester: 5, examType: "External" },
+  { studentId: 101, studentName: "Ravi",   section: "A", subject: "OS",   marks: 70, semester: 5, examType: "External" },
+  { studentId: 102, studentName: "Sita",   section: "A", subject: "OS",   marks: 88, semester: 5, examType: "External" },
+  { studentId: 103, studentName: "Kiran",  section: "B", subject: "OS",   marks: 82, semester: 5, examType: "External" },
+  { studentId: 101, studentName: "Ravi",   section: "A", subject: "CN",   marks: 90, semester: 5, examType: "External" },
+  { studentId: 102, studentName: "Sita",   section: "A", subject: "CN",   marks: 96, semester: 5, examType: "External" },
+  { studentId: 103, studentName: "Kiran",  section: "B", subject: "CN",   marks: 84, semester: 5, examType: "External" },
+  { studentId: 104, studentName: "Anjali", section: "A", subject: "DBMS", marks: 65, semester: 4, examType: "Midterm" },
+  { studentId: 105, studentName: "Rahul",  section: "B", subject: "OS",   marks: 74, semester: 4, examType: "Midterm" },
+  { studentId: 106, studentName: "Meena",  section: "B", subject: "CN",   marks: 80, semester: 4, examType: "Midterm" }
+])
+
+// Q2-Q5: Aggregation pipeline using $match, $group ($avg/$min/$max), $sort, $project, $skip, and $limit
+db.marks.aggregate([
+  { $match: { semester: 5, examType: "External" } },
+  {
+    $group: {
+      _id: "$subject",
+      avgMarks: { $avg: "$marks" },
+      minMarks: { $min: "$marks" },
+      maxMarks: { $max: "$marks" }
+    }
+  },
+  { $sort: { avgMarks: -1 } },
+  {
+    $project: {
+      _id: 0,
+      Subject: "$_id",
+      AverageMarks: { $round: ["$avgMarks", 2] },
+      MinMarks: "$minMarks",
+      MaxMarks: "$maxMarks"
+    }
+  },
+  { $skip: 1 },
+  { $limit: 2 }
+])
+
+
+// CASE STUDY 7 - Employee Directory and Performance Search (MongoDB)
+
+// Q1: Create database and insert at least 10 employee documents (with some missing optional email fields)
+use CompanyDB
+
+db.employees.insertMany([
+  { empId: 101, name: "Ravi",   email: "ravi@corp.com",   department: "Engineering", skills: ["Java", "Spring", "SQL"],    salary: 85000, location: "Hyderabad", employmentType: "Full-Time" },
+  { empId: 102, name: "Sita",   email: "sita@corp.com",   department: "Engineering", skills: ["Python", "MongoDB", "AWS"], salary: 95000, location: "Hyderabad", employmentType: "Full-Time" },
+  { empId: 103, name: "Kiran",  email: "kiran@corp.com",  department: "Engineering", skills: ["JavaScript", "React"],      salary: 65000, location: "Vizag",     employmentType: "Full-Time" },
+  { empId: 104, name: "Anjali", email: "anjali@corp.com", department: "Engineering", skills: ["Python", "Docker", "SQL"],  salary: 78000, location: "Bengaluru", employmentType: "Full-Time" },
+  { empId: 105, name: "Rahul",  email: "rahul@corp.com",  department: "HR",          skills: ["Recruiting", "Excel"],      salary: 55000, location: "Hyderabad", employmentType: "Full-Time" },
+  { empId: 106, name: "Meena",  email: "meena@corp.com",  department: "HR",          skills: ["Onboarding", "Payroll"],    salary: 62000, location: "Vizag",     employmentType: "Full-Time" },
+  { empId: 107, name: "Suresh", email: "suresh@corp.com", department: "Finance",     skills: ["Accounting", "Excel"],      salary: 72000, location: "Bengaluru", employmentType: "Full-Time" },
+  { empId: 108, name: "Priya",  email: "priya@corp.com",  department: "Finance",     skills: ["Auditing", "SQL"],          salary: 80000, location: "Hyderabad", employmentType: "Full-Time" },
+  { empId: 109, name: "Vikram",                           department: "Marketing",   skills: ["SEO", "Content"],           salary: 60000, location: "Vizag",     employmentType: "Contract" },
+  { empId: 110, name: "Divya",                            department: "Marketing",   skills: ["Social Media", "SEO"],      salary: 58000, location: "Bengaluru", employmentType: "Intern" }
+])
+
+// Q2: Create a unique index on empId and demonstrate duplicate rejection
+db.employees.createIndex({ empId: 1 }, { unique: true })
+
+db.employees.insertOne({
+  empId: 101, name: "DuplicateUser", email: "dup@corp.com",
+  department: "HR", skills: ["Excel"], salary: 50000, location: "Vizag", employmentType: "Full-Time"
+})
+
+// Q3: Create a sparse index on optional field 'email'
+db.employees.createIndex({ email: 1 }, { sparse: true })
+db.employees.find({ email: { $exists: true } }, { empId: 1, name: 1, email: 1, _id: 0 })
+
+// Q5a: Run explain() BEFORE creating compound index (shows COLLSCAN)
+db.employees.find({ department: "Engineering", salary: { $gt: 70000 } }).explain("executionStats")
+
+// Q4: Create compound index on department & salary, and multikey index on skills
+db.employees.createIndex({ department: 1, salary: -1 })
+db.employees.createIndex({ skills: 1 })
+db.employees.getIndexes()
+
+// Q5b: Run explain() AFTER creating compound index (shows IXSCAN)
+db.employees.find({ department: "Engineering", salary: { $gt: 70000 } }).explain("executionStats")
+
+
+// CASE STUDY 8 - E-commerce Product Catalogue Text Search (MongoDB)
+
+// Q1: Create database and insert at least 8 catalog documents with overlapping words/phrases
+use EcommerceDB
+
+db.catalog.insertMany([
+  { productId: 1, productName: "Wireless Noise Cancelling Headphones", description: "Over-ear wireless headphones with active noise cancellation and long battery life", brand: "Sony",     category: "Audio",       tags: ["wireless", "audio", "bluetooth"] },
+  { productId: 2, productName: "Wireless Gaming Mouse",                description: "Ergonomic wireless mouse with RGB lighting and ultra-fast optical sensor",          brand: "Logitech", category: "Accessories", tags: ["wireless", "gaming", "mouse"] },
+  { productId: 3, productName: "Wired Mechanical Keyboard",            description: "Compact mechanical keyboard with tactile switches for fast gaming and typing",      brand: "Keychron", category: "Accessories", tags: ["wired", "keyboard", "gaming"] },
+  { productId: 4, productName: "Wireless Bluetooth Earbuds",           description: "Compact wireless earbuds with water resistance and clear voice calls",              brand: "Apple",    category: "Audio",       tags: ["wireless", "earbuds", "bluetooth"] },
+  { productId: 5, productName: "Wireless Charging Pad",                description: "Fast wireless charger compatible with smartphones and wireless earbuds",            brand: "Samsung",  category: "Accessories", tags: ["wireless", "charger"] },
+  { productId: 6, productName: "Smart Fitness Watch",                  description: "Waterproof fitness tracker with heart rate monitor and long battery life",          brand: "Garmin",   category: "Wearables",   tags: ["fitness", "smartwatch"] },
+  { productId: 7, productName: "Gaming Laptop Pro",                    description: "High performance gaming laptop with dedicated graphics and backlit keyboard",       brand: "Asus",     category: "Computers",   tags: ["gaming", "laptop"] },
+  { productId: 8, productName: "Bluetooth Portable Speaker",           description: "Loud wireless speaker with deep bass and active noise cancellation mic",            brand: "JBL",      category: "Audio",       tags: ["wireless", "speaker", "bluetooth"] }
+])
+
+// Q2: Create a text index on suitable catalog fields
+db.catalog.createIndex({ productName: "text", description: "text", tags: "text" })
+
+// Q3: Search for a given word ("wireless") and display matching products with text score
+db.catalog.find(
+  { $text: { $search: "wireless" } },
+  { productName: 1, brand: 1, score: { $meta: "textScore" }, _id: 0 }
+).sort({ score: { $meta: "textScore" } })
+
+// Q4a: Search excluding documents containing a specified word ("gaming")
+db.catalog.find(
+  { $text: { $search: "wireless -gaming" } },
+  { productName: 1, category: 1, _id: 0 }
+)
+
+// Q4b: Search excluding documents containing a specified phrase ("noise cancellation")
+db.catalog.find(
+  { $text: { $search: 'wireless -"noise cancellation"' } },
+  { productName: 1, description: 1, _id: 0 }
+)
+
+// Q5: Aggregation pipeline that performs text search, projects fields + textScore, and sorts
+db.catalog.aggregate([
+  { $match: { $text: { $search: "wireless" } } },
+  {
+    $project: {
+      _id: 0,
+      productId: 1,
+      productName: 1,
+      brand: 1,
+      category: 1,
+      relevanceScore: { $meta: "textScore" }
+    }
+  },
+  { $sort: { relevanceScore: -1 } }
+])
